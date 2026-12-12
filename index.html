@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>NET//SEC — ІТ у мережевій інженерії та кібербезпеці</title>
+<meta name="claude:search" content="Багатосторінковий навчальний сайт про інформаційні технології в комп’ютерних мережах і кібербезпеці. Має 3D-сцени на Three.js і Babylon.js, інтерактивну модель OSI, анімований терміналний ролик і список джерел. Стиль: мережевий аналізатор пакетів, з перемикачем світлої та темної теми. Автор: Ткаченко Яна В.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>try{var t=localStorage.getItem("th")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Unbounded:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#080d19;--bg2:#0f1729;--tx:#d8e2ff;--mu:#7f8db3;--ac:#b6ff3c;--ac2:#ff3ea5;--ac3:#35e0ff;--ln:#1f2b4a;--hb:rgba(8,13,25,.88);--pk:#050911;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="light"]{color-scheme:light;--bg:#f2f5fb;--bg2:#ffffff;--tx:#121a33;--mu:#55628a;--ac:#1f7a00;--ac2:#d0136f;--ac3:#0a6f9e;--ln:#cdd6ee;--hb:rgba(242,245,251,.9);--pk:#eaf0ff}
+body,header,.card,.pkt{transition:background-color .35s,color .35s,border-color .35s}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 "JetBrains Mono",ui-monospace,Consolas,monospace;overflow-x:hidden;cursor:crosshair}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:50}
+h1,h2,h3{font-family:Unbounded,"JetBrains Mono",sans-serif;line-height:1.15;margin:0 0 .6em}
+h1{font-size:clamp(28px,6vw,64px);font-weight:800}
+h2{font-size:clamp(20px,3.4vw,32px);color:var(--ac)}
+h3{font-size:16px;color:var(--ac3)}
+a{color:var(--ac3)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:var(--hb);backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+.logo{font-family:Unbounded,sans-serif;font-weight:800;color:var(--ac);margin-right:auto;letter-spacing:.05em}
+nav a{color:var(--tx);text-decoration:none;padding:4px 10px;border:1px solid transparent;font-size:13px;display:inline-block}
+nav a:hover,nav a.on{border-color:var(--ac);color:var(--ac)}
+nav a::before{content:"[" attr(data-n) "] ";color:var(--mu)}
+main{max-width:1060px;margin:0 auto;padding:28px 18px 60px}
+section.page{display:none;animation:in .6s both}
+section.page.show{display:block}
+@keyframes in{from{opacity:0;transform:translateY(24px) skewX(-2deg)}to{opacity:1;transform:none}}
+.hero{position:relative;min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+#hero{position:absolute;inset:-28px -18px 0;width:calc(100% + 36px);height:100%;z-index:-1}
+.tag{display:inline-block;color:var(--bg);background:var(--ac);padding:2px 10px;font-weight:700;font-size:12px;margin-bottom:14px;width:fit-content}
+.lead{max-width:640px;color:var(--mu);font-size:16px}
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;left:0;top:0;width:100%;overflow:hidden;clip-path:inset(0 0 60% 0)}
+.glitch::before{color:var(--ac2);transform:translateX(3px);animation:gl 3s infinite steps(1)}
+.glitch::after{color:var(--ac3);transform:translateX(-3px);animation:gl 2.3s infinite steps(1) reverse}
+@keyframes gl{0%,90%{opacity:0}92%{opacity:.8;clip-path:inset(10% 0 55% 0)}95%{opacity:.8;clip-path:inset(60% 0 5% 0)}100%{opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}
+.card{background:var(--bg2);border:1px solid var(--ln);padding:16px;position:relative;transition:.25s}
+.card:hover{border-color:var(--ac);transform:translateY(-4px) rotate(-.4deg);box-shadow:6px 6px 0 rgba(182,255,60,.18)}
+.big{font-family:Unbounded,sans-serif;font-size:34px;color:var(--ac2)}
+.osi{display:grid;grid-template-columns:200px 1fr;gap:14px}
+@media(max-width:700px){.osi{grid-template-columns:1fr}}
+.layers button{display:block;width:100%;text-align:left;font:inherit;color:var(--tx);background:var(--bg2);border:1px solid var(--ln);padding:8px 12px;margin-bottom:4px;cursor:pointer}
+.layers button.on,.layers button:hover{background:var(--ac);color:var(--bg);font-weight:700}
+.pkt{background:var(--pk);border:1px dashed var(--ac3);padding:16px;min-height:200px}
+.hex{color:var(--mu);word-break:break-all;font-size:12px}
+.hex b{color:var(--ac2)}
+canvas.box{width:100%;height:380px;background:radial-gradient(circle,#13203d,#080d19);border:1px solid var(--ln);display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+button.b{font:inherit;background:transparent;color:var(--ac);border:1px solid var(--ac);padding:6px 14px;cursor:pointer}
+button.b:hover{background:var(--ac);color:var(--bg)}
+figure{margin:0}
+figure svg{width:100%;height:auto;border:1px solid var(--ln);background:var(--bg2)}
+figcaption{font-size:12px;color:var(--mu);padding-top:6px}
+.src li{margin-bottom:10px}
+.tr{position:fixed;z-index:60;pointer-events:none;font-size:10px;color:var(--ac);white-space:nowrap;transition:transform .12s linear}
+.tr::before{content:"";display:inline-block;width:6px;height:6px;background:var(--ac2);margin-right:4px}
+#hs{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;place-items:center;font-family:"JetBrains Mono",monospace;color:var(--ac);text-align:left}
+#hs.on{display:grid;animation:hs .7s both}
+@keyframes hs{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
+#hs div{white-space:pre;font-size:15px}
+footer{border-top:1px solid var(--ln);padding:18px;text-align:center;color:var(--mu);font-size:13px}
+.stat b{color:var(--ac2)}
+</style>
+</head>
+<body>
+<div id="hs"><div id="hst"></div></div>
+<header>
+<div class="logo">NET//SEC</div>
+<nav id="nav">
+<a href="#home" data-n="01">Головна</a><a href="#networks" data-n="02">Мережі</a><a href="#cyber" data-n="03">Кібербезпека</a><a href="#trends" data-n="04">Тренди</a><a href="#sources" data-n="05">Джерела</a>
+</nav>
+<button class="b" id="th" type="button" aria-label="Змінити тему">☀ Світла</button>
+</header>
+<main>
+
+<section class="page" id="home">
+<div class="hero">
+<canvas id="hero"></canvas>
+<span class="tag">$ ping future --secure</span>
+<h1 class="glitch" data-t="Інформаційні технології у мережах і захисті">Інформаційні технології у мережах і захисті</h1>
+<p class="lead">Комп’ютерна мережева інженерія будує «нервову систему» цифрового світу, а кібербезпека береже її від збоїв і атак. Цей сайт — подорож пакета даних: від кабелю до хмари і назад.</p>
+<p>Автор: <b style="color:var(--ac)">Ткаченко Яна В.</b></p>
+</div>
+<div class="grid">
+<div class="card"><div class="big">5,4 млрд</div>користувачів інтернету у світі — понад 2/3 населення (за оцінкою ITU, 2023)</div>
+<div class="card"><div class="big">7</div>рівнів моделі OSI, на кожному з яких є свої протоколи й свої загрози</div>
+<div class="card"><div class="big">CIA</div>конфіденційність, цілісність, доступність — три цілі будь-якої системи захисту</div>
+</div>
+<p>Що всередині: <a href="#networks">Мережі</a> — як влаштована передача даних; <a href="#cyber">Кібербезпека</a> — загрози, захист і 3D-симулятор фаєрвола; <a href="#trends">Тренди</a> — ШІ, Zero Trust, постквантова криптографія; <a href="#sources">Джерела</a> — література та посилання.</p>
+</section>
+
+<section class="page" id="networks">
+<h2>Комп’ютерні мережі та інженерія</h2>
+<p>Мережева інженерія — це проєктування, побудова, налаштування й підтримка комп’ютерних мереж. Інформаційні технології тут дають три речі: <b>протоколи</b> (правила обміну), <b>обладнання</b> (комутатори, маршрутизатори, точки доступу) та <b>програмне керування</b> (автоматизація, віртуалізація, моніторинг).</p>
+<h3>Інтерактивна модель OSI — натисни рівень</h3>
+<div class="osi">
+<div class="layers" id="layers"></div>
+<div class="pkt" id="pkt"></div>
+</div>
+<div class="grid">
+<figure><svg viewBox="0 0 320 200" role="img" aria-label="Ілюстрація серверної стійки"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a52"/><stop offset="1" stop-color="#0b1226"/></linearGradient></defs><rect width="320" height="200" fill="url(#g1)"/><g fill="#0a0f1c" stroke="#35e0ff"><rect x="90" y="20" width="140" height="30"/><rect x="90" y="56" width="140" height="30"/><rect x="90" y="92" width="140" height="30"/><rect x="90" y="128" width="140" height="30"/></g><g><circle cx="105" cy="35" r="3" fill="#b6ff3c"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle><circle cx="105" cy="71" r="3" fill="#ff3ea5"><animate attributeName="opacity" values="1;.2;1" dur=".8s" repeatCount="indefinite"/></circle><circle cx="105" cy="107" r="3" fill="#b6ff3c"><animate attributeName="opacity" values="1;.2;1" dur="1.7s" repeatCount="indefinite"/></circle><circle cx="105" cy="143" r="3" fill="#35e0ff"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle></g><g stroke="#7f8db3"><path d="M120 35h90M120 71h90M120 107h90M120 143h90"/></g><text x="160" y="185" fill="#7f8db3" font-size="11" text-anchor="middle">server rack // 42U</text></svg><figcaption>Іл. 1. Серверна стійка — основа дата-центру (схематична ілюстрація, створена автором).</figcaption></figure>
+<figure><svg viewBox="0 0 320 200" role="img" aria-label="Ілюстрація топології мережі"><rect width="320" height="200" fill="#0b1226"/><g stroke="#35e0ff" stroke-width="1.5"><path d="M160 100L60 40M160 100L260 40M160 100L60 160M160 100L260 160M160 100L160 25"/></g><circle r="4" fill="#ff3ea5"><animateMotion dur="2s" repeatCount="indefinite" path="M160 100L60 40"/></circle><circle r="4" fill="#b6ff3c"><animateMotion dur="2.6s" repeatCount="indefinite" path="M260 160L160 100"/></circle><circle r="4" fill="#ff3ea5"><animateMotion dur="1.6s" repeatCount="indefinite" path="M160 100L260 40"/></circle><g fill="#0a0f1c" stroke="#b6ff3c" stroke-width="2"><circle cx="160" cy="100" r="16"/><circle cx="60" cy="40" r="10"/><circle cx="260" cy="40" r="10"/><circle cx="60" cy="160" r="10"/><circle cx="260" cy="160" r="10"/><circle cx="160" cy="25" r="10"/></g><text x="160" y="104" fill="#b6ff3c" font-size="9" text-anchor="middle">SW</text><text x="160" y="190" fill="#7f8db3" font-size="11" text-anchor="middle">star topology</text></svg><figcaption>Іл. 2. Топологія «зірка»: пакети рухаються через центральний комутатор.</figcaption></figure>
+</div>
+<h3>Ключові технології</h3>
+<div class="grid">
+<div class="card"><b>TCP/IP</b><br>Основа інтернету: IP адресує вузли, TCP гарантує доставку (RFC 9293).</div>
+<div class="card"><b>Ethernet і Wi-Fi 6/7</b><br>Дротові та бездротові стандарти IEEE 802.3 і 802.11.</div>
+<div class="card"><b>SDN / NFV</b><br>Програмно-визначені мережі: логіка керування відокремлена від обладнання.</div>
+<div class="card"><b>IPv6</b><br>128-бітні адреси вирішують проблему вичерпання IPv4.</div>
+<div class="card"><b>Хмари та CDN</b><br>Мережі стають сервісом: AWS, Azure, Google Cloud.</div>
+<div class="card"><b>Автоматизація</b><br>Python, Ansible, NETCONF замість ручного налаштування.</div>
+</div>
+</section>
+
+<section class="page" id="cyber">
+<h2>Кібербезпека</h2>
+<p>Кібербезпека захищає мережі, пристрої та дані від несанкціонованого доступу. Її основа — тріада <b>CIA</b>: <i>Confidentiality</i> (конфіденційність), <i>Integrity</i> (цілісність), <i>Availability</i> (доступність).</p>
+<div class="grid">
+<div class="card"><h3>Загрози</h3>Фішинг і соціальна інженерія · DDoS · програми-вимагачі · MITM · SQL-ін’єкції · вразливості нульового дня.</div>
+<div class="card"><h3>Захист</h3>Фаєрвол · IDS/IPS · VPN · TLS · багатофакторна автентифікація · сегментація · SIEM.</div>
+<div class="card"><h3>Стандарти</h3>NIST CSF 2.0 · ISO/IEC 27001 · OWASP Top 10.</div>
+</div>
+<h3>3D-симулятор фаєрвола (Babylon.js)</h3>
+<p>Зелені пакети — легітимний трафік, червоні — атака. Увімкни та вимкни фаєрвол і подивись, що станеться з ядром мережі. Крути сцену мишею.</p>
+<canvas class="box" id="bab"></canvas>
+<div class="row"><button class="b" id="fw">Фаєрвол: УВІМК</button><span class="stat">Заблоковано: <b id="blk">0</b> · Пропущено: <b id="ok">0</b> · Прорив: <b id="br">0</b></span></div>
+<h3>Терміналний ролик (анімація)</h3>
+<canvas class="box" id="term" width="900" height="380"></canvas>
+<div class="row"><button class="b" id="tp">Пауза</button><span style="color:var(--mu)">Демонстрація сканування й реагування на інцидент (навчальна симуляція, не справжній скан).</span></div>
+</section>
+
+<section class="page" id="trends">
+<h2>Тренди та майбутнє</h2>
+<div class="grid">
+<div class="card"><h3>ШІ в безпеці</h3>Моделі машинного навчання виявляють аномалії в трафіку, але ШІ також полегшує фішинг і створення дипфейків.</div>
+<div class="card"><h3>Zero Trust</h3>«Ніколи не довіряй, завжди перевіряй»: кожен запит автентифікується незалежно від мережі.</div>
+<div class="card"><h3>Постквантова криптографія</h3>У 2024 р. NIST опублікував перші стандарти FIPS 203, 204, 205 проти атак квантових комп’ютерів.</div>
+<div class="card"><h3>IoT і 5G</h3>Мільярди пристроїв розширюють поверхню атаки, тому потрібні оновлення й сегментація.</div>
+<div class="card"><h3>SASE</h3>Мережа й безпека зливаються в єдиний хмарний сервіс.</div>
+<div class="card"><h3>Україна</h3>Урядова команда CERT-UA реагує на кіберінциденти; країна — одна з найактивніших «кіберфронтових» зон.</div>
+</div>
+<h3>Інтерактивна 3D-модель шифрування (Three.js)</h3>
+<p>Куб-«дані» обертається: наведи курсор — шари «шифрування» розходяться.</p>
+<canvas class="box" id="cube"></canvas>
+<p style="color:var(--mu)">Про React Three Fiber: для нього потрібна збірка проєкту (npm/Vite), тому на цій сторінці використано чистий Three.js, на якому R3F і базується.</p>
+</section>
+
+<section class="page" id="sources">
+<h2>Джерела та авторство</h2>
+<div class="card" style="border-color:var(--ac)"><h3>Автор</h3>Ткаченко Яна В.<br><span style="color:var(--mu)">Навчальний проєкт з теми «Інформаційні технології в комп’ютерній мережевій інженерії та кібербезпеці».</span></div>
+<h3 style="margin-top:20px">Література</h3>
+<ol class="src">
+<li>Tanenbaum A., Wetherall D. <i>Computer Networks</i>, 5th ed. — Pearson, 2011.</li>
+<li>Kurose J., Ross K. <i>Computer Networking: A Top-Down Approach</i>. — Pearson.</li>
+<li>Stallings W. <i>Cryptography and Network Security: Principles and Practice</i>. — Pearson.</li>
+</ol>
+<h3>Інтернет-ресурси</h3>
+<ol class="src" start="4">
+<li>NIST. Cybersecurity Framework 2.0 (2024) — <a href="https://www.nist.gov/cyberframework" rel="noopener">nist.gov/cyberframework</a></li>
+<li>NIST. Post-Quantum Cryptography, FIPS 203/204/205 — <a href="https://csrc.nist.gov/projects/post-quantum-cryptography" rel="noopener">csrc.nist.gov</a></li>
+<li>OWASP Top 10 — <a href="https://owasp.org/www-project-top-ten/" rel="noopener">owasp.org</a></li>
+<li>IETF. RFC 9293, Transmission Control Protocol — <a href="https://www.rfc-editor.org/rfc/rfc9293" rel="noopener">rfc-editor.org</a></li>
+<li>ISO/IEC 27001:2022 — <a href="https://www.iso.org/standard/27001" rel="noopener">iso.org</a></li>
+<li>ITU. Facts and Figures 2023 — <a href="https://www.itu.int/itu-d/reports/statistics/" rel="noopener">itu.int</a></li>
+<li>CERT-UA — <a href="https://cert.gov.ua" rel="noopener">cert.gov.ua</a></li>
+<li>Cisco Networking Academy — <a href="https://www.netacad.com" rel="noopener">netacad.com</a></li>
+</ol>
+<h3>Технології сайту</h3>
+<p>Three.js, Babylon.js, SVG-анімація, Canvas 2D. Усі ілюстрації та «відео» створено програмно, без сторонніх зображень.</p>
+</section>
+
+</main>
+<footer>© 2026 Ткаченко Яна В. · NET//SEC · пакетів передано: <span id="pc">0</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/babylonjs@6.49.0/babylon.js"></script>
+<script>
+var hm={},cur="home",$=function(i){return document.getElementById(i)};
+/* ---- ізюминка: TCP-handshake перехід + traceroute-курсор ---- */
+var pcount=0;
+function go(){
+  var h=(location.hash||"#home").slice(1);if(!$(h))h="home";
+  var o=$("hs"),t=$("hst");t.textContent="SYN      → "+h+"\nSYN-ACK  ← 200 OK\nACK      → connected";
+  o.classList.remove("on");void o.offsetWidth;o.classList.add("on");
+  setTimeout(function(){
+    document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("show",p.id===h)});
+    document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+    cur=h;scrollTo(0,0);pcount+=3;$("pc").textContent=pcount;
+    if(h==="cyber")startBab();
+    if(h==="trends")startCube();
+    resizeAll();
+  },280);
+}
+addEventListener("hashchange",go);
+var tr=[],mx=0,my=0,pos=[];
+for(var i=0;i<5;i++){var d=document.createElement("div");d.className="tr";document.body.appendChild(d);tr.push(d);pos.push([0,0])}
+addEventListener("pointermove",function(e){mx=e.clientX;my=e.clientY});
+(function loop(){
+  var x=mx,y=my;
+  for(var i=0;i<5;i++){pos[i][0]+=(x-pos[i][0])*.3;pos[i][1]+=(y-pos[i][1])*.3;x=pos[i][0];y=pos[i][1];
+    tr[i].style.transform="translate("+(x+12)+"px,"+(y+12+i*2)+"px)";tr[i].style.opacity=1-i*.2;
+    tr[i].textContent="hop "+(i+1)+" · "+(1+i*3+((mx+my)%3|0))+"ms"}
+  requestAnimationFrame(loop);
+})();
+/* ---- OSI ---- */
+var OSI=[
+["7 Прикладний","HTTP, DNS, SMTP","Інтерфейс між мережею та програмами.","Фішинг, SQL-ін’єкції, XSS"],
+["6 Представлення","TLS, JPEG, ASCII","Кодування, стиснення, шифрування даних.","Підміна сертифікатів, слабкі шифри"],
+["5 Сеансовий","NetBIOS, RPC","Відкриває, підтримує і завершує сеанси.","Перехоплення сеансу (session hijacking)"],
+["4 Транспортний","TCP, UDP","Надійна доставка, порти, керування потоком.","SYN-флуд, сканування портів"],
+["3 Мережевий","IP, ICMP, OSPF","Адресація та маршрутизація між мережами.","IP-спуфінг, DDoS, ICMP-флуд"],
+["2 Канальний","Ethernet, Wi-Fi, ARP","Доставка кадрів у межах сегмента, MAC-адреси.","ARP-спуфінг, MAC-флудінг"],
+["1 Фізичний","Кабель, оптика, радіо","Передача бітів сигналом.","Прослуховування, пошкодження кабелю"]];
+var L=$("layers");
+OSI.forEach(function(o,i){var b=document.createElement("button");b.textContent=o[0];b.onclick=function(){show(i)};L.appendChild(b)});
+function hex(n){var s="";for(var i=0;i<n;i++)s+=("0"+((Math.random()*256)|0).toString(16)).slice(-2)+" ";return s}
+function show(i){
+  var o=OSI[i];
+  Array.prototype.forEach.call(L.children,function(b,j){b.classList.toggle("on",i===j)});
+  $("pkt").innerHTML="<h3>"+o[0]+"</h3><p>"+o[2]+"</p><p><b>Протоколи:</b> "+o[1]+"</p><p><b style='color:var(--ac2)'>Типові загрози:</b> "+o[3]+"</p><div class='hex'>0000  <b>"+hex(4)+"</b>"+hex(12)+"</div>";
+}
+show(6);
+/* ---- Three.js: hero ---- */
+var hero=(function(){
+  var c=$("hero"),r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true}),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,1,.1,100);cam.position.z=9;
+  var g=new THREE.Group();s.add(g);var P=[],i,j;
+  var sg=new THREE.SphereGeometry(.07,8,8),sm=new THREE.MeshBasicMaterial({color:0xb6ff3c});hm.n=sm;
+  for(i=0;i<70;i++){var a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),R=3+Math.random()*2.5;
+    var v=new THREE.Vector3(R*Math.sin(b)*Math.cos(a),R*Math.sin(b)*Math.sin(a),R*Math.cos(b));P.push(v);var m=new THREE.Mesh(sg,sm);m.position.copy(v);g.add(m)}
+  var E=[],pos=[];
+  for(i=0;i<70;i++)for(j=i+1;j<70;j++)if(P[i].distanceTo(P[j])<2.5){E.push([i,j]);pos.push(P[i].x,P[i].y,P[i].z,P[j].x,P[j].y,P[j].z)}
+  var lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+  hm.l=new THREE.LineBasicMaterial({color:0x35e0ff,transparent:true,opacity:.28});g.add(new THREE.LineSegments(lg,hm.l));
+  var K=[];for(i=0;i<14;i++){var q=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,.16),new THREE.MeshBasicMaterial({color:0xff3ea5}));g.add(q);K.push({m:q,e:E[(Math.random()*E.length)|0],t:Math.random(),sp:.004+Math.random()*.01})}
+  var px=0,py=0;addEventListener("pointermove",function(e){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5});
+  function size(){var w=c.clientWidth,h=c.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  (function f(){requestAnimationFrame(f);if(cur!=="home"||document.hidden)return;
+    g.rotation.y+=.0025;g.rotation.x+=(py*.6-g.rotation.x)*.04;g.position.x+=(px*1.5-g.position.x)*.04;
+    K.forEach(function(k){k.t+=k.sp;if(k.t>1){k.t=0;k.e=E[(Math.random()*E.length)|0]}k.m.position.lerpVectors(P[k.e[0]],P[k.e[1]],k.t)});
+    r.render(s,cam)})();
+  return size;
+})();
+/* ---- Babylon.js: фаєрвол ---- */
+var babOn=false,fw=true,cnt={b:0,o:0,r:0},babSize;
+function startBab(){
+  if(babOn)return;babOn=true;
+  var cv=$("bab"),eng=new BABYLON.Engine(cv,true),sc=new BABYLON.Scene(eng);sc.clearColor=new BABYLON.Color4(0,0,0,0);
+  var cam=new BABYLON.ArcRotateCamera("c",1.2,1.2,13,BABYLON.Vector3.Zero(),sc);cam.attachControl(cv,true);cam.wheelPrecision=40;
+  new BABYLON.HemisphericLight("l",new BABYLON.Vector3(0,1,0),sc);
+  function mat(r,g,b,w){var m=new BABYLON.StandardMaterial("m",sc);m.emissiveColor=new BABYLON.Color3(r,g,b);m.diffuseColor=BABYLON.Color3.Black();m.wireframe=!!w;return m}
+  var sh=BABYLON.MeshBuilder.CreateSphere("sh",{diameter:5,segments:14},sc),smat=mat(.7,1,.2,true);sh.material=smat;
+  var core=BABYLON.MeshBuilder.CreateSphere("core",{diameter:1.3},sc),cmat=mat(.2,.88,1);core.material=cmat;
+  var gm=mat(.3,1,.3),bm=mat(1,.2,.6),list=[],acc=0;
+  sc.onBeforeRenderObservable.add(function(){
+    var dt=eng.getDeltaTime()/1000;acc+=dt;sh.rotation.y+=dt*.3;sh.setEnabled(fw);
+    core.scaling.setAll(1+Math.sin(performance.now()/300)*.06);
+    if(acc>.45){acc=0;var bad=Math.random()<.5,a=Math.random()*6.28,b=(Math.random()-.5)*3,
+      m=BABYLON.MeshBuilder.CreateBox("p",{size:.35},sc);m.material=bad?bm:gm;m.position.set(Math.cos(a)*9,b,Math.sin(a)*9);list.push({m:m,bad:bad})}
+    for(var i=list.length-1;i>=0;i--){var p=list[i],d=p.m.position.length();
+      p.m.position.scaleInPlace(1-dt*.55);p.m.rotation.x+=dt*3;p.m.rotation.y+=dt*2;
+      if(fw&&p.bad&&d<2.7){cnt.b++;kill(i)}
+      else if(d<.9){if(p.bad){cnt.r++;cmat.emissiveColor=new BABYLON.Color3(1,.1,.3)}else{cnt.o++;cmat.emissiveColor=new BABYLON.Color3(.2,.88,1)}kill(i)}}
+    function kill(i){list[i].m.dispose();list.splice(i,1);$("blk").textContent=cnt.b;$("ok").textContent=cnt.o;$("br").textContent=cnt.r}
+  });
+  $("fw").onclick=function(){fw=!fw;this.textContent="Фаєрвол: "+(fw?"УВІМК":"ВИМК")};
+  eng.runRenderLoop(function(){if(cur==="cyber")sc.render()});
+  babSize=function(){eng.resize()};
+}
+/* ---- Terminal video ---- */
+var script=["$ nmap -sS 10.0.0.0/24","Starting scan... 254 hosts","10.0.0.5   22/tcp  open  ssh","10.0.0.7   80/tcp  open  http","10.0.0.9  445/tcp  open  smb  [!]","","[IDS] ALERT: SYN flood from 203.0.113.9","[FW]  rule #42 applied: DROP 203.0.113.0/24","[SIEM] incident #1207 created","$ patch --host 10.0.0.9 --service smb","Patched. Risk: HIGH -> LOW","$ _"];
+var tc=$("term"),tx=tc.getContext("2d"),ln=0,ch=0,paused=false,wait=0;
+$("tp").onclick=function(){paused=!paused;this.textContent=paused?"Грати":"Пауза"};
+setInterval(function(){
+  if(paused||cur!=="cyber")return;
+  if(wait>0){wait--;return}
+  if(ln>=script.length){ln=0;ch=0;wait=20}else if(ch<script[ln].length)ch++;else{ln++;ch=0;wait=3}
+  tx.fillStyle="#050911";tx.fillRect(0,0,900,380);tx.font="17px 'JetBrains Mono',monospace";
+  for(var i=0;i<=Math.min(ln,script.length-1);i++){var t=i<ln?script[i]:script[i].slice(0,ch);
+    tx.fillStyle=t.indexOf("ALERT")>-1||t.indexOf("[!]")>-1?"#ff3ea5":t.charAt(0)==="$"?"#b6ff3c":"#9db4ff";tx.fillText(t,16,30+i*28)}
+},60);
+/* ---- Three.js: cube ---- */
+var cubeOn=false,cubeSize;
+function startCube(){
+  if(cubeOn)return;cubeOn=true;
+  var c=$("cube"),r=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true}),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,50);cam.position.z=6;
+  var cols=[0xb6ff3c,0x35e0ff,0xff3ea5],cs=[];
+  cols.forEach(function(col,i){var m=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.4+i*.8,1.4+i*.8,1.4+i*.8)),new THREE.LineBasicMaterial({color:col}));s.add(m);cs.push(m)});
+  var hov=false;c.onpointerenter=function(){hov=true};c.onpointerleave=function(){hov=false};
+  var k=0;
+  (function f(){requestAnimationFrame(f);if(cur!=="trends")return;k+=(hov?1:0-k)*.06+(hov?0:0);if(!hov)k*=.97;
+    cs.forEach(function(m,i){m.rotation.x+=.004*(i+1);m.rotation.y+=.006*(3-i);m.scale.setScalar(1+k*.4*i)});r.render(s,cam)})();
+  cubeSize=function(){var w=c.clientWidth,h=c.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+  cubeSize();
+}
+function resizeAll(){hero();if(babSize)babSize();if(cubeSize)cubeSize()}
+addEventListener("resize",resizeAll);
+/* ---- перемикач теми ---- */
+function setTheme(t){var lt=t==="light";document.documentElement.setAttribute("data-theme",t);
+  $("th").textContent=lt?"☾ Темна":"☀ Світла";
+  if(hm.n)hm.n.color.set(lt?0x1f7a00:0xb6ff3c);
+  if(hm.l){hm.l.color.set(lt?0x0a6f9e:0x35e0ff);hm.l.opacity=lt?.4:.28}}
+$("th").onclick=function(){var n=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";setTheme(n);try{localStorage.setItem("th",n)}catch(e){}};
+setTheme(document.documentElement.getAttribute("data-theme")||"dark");
+go();
+</script>
+</body>
+</html>
